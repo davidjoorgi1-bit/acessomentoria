@@ -1,0 +1,257 @@
+
+<style>
+  :root { --accent: #185FA5; --accent-light: #E6F1FB; --accent-mid: #B5D4F4; --warn: #BA7517; --warn-light: #FAEEDA; --danger: #A32D2D; --danger-light: #FCEBEB; --success: #3B6D11; --success-light: #EAF3DE; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans, system-ui, sans-serif); }
+  .page { padding: 2rem 1rem; max-width: 780px; margin: 0 auto; }
+  .hero { border-left: 3px solid var(--accent); padding: 0.75rem 1rem 0.75rem 1.25rem; margin-bottom: 2rem; background: var(--accent-light); border-radius: 0 var(--border-radius-md, 8px) var(--border-radius-md, 8px) 0; }
+  .hero p { font-size: 15px; color: var(--color-text-primary); line-height: 1.6; }
+  .hero strong { font-weight: 500; }
+  .section-title { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 0.75rem; margin-top: 2rem; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg, 12px); padding: 1.25rem; margin-bottom: 0.75rem; }
+  .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem; }
+  .badge { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; font-size: 14px; flex-shrink: 0; }
+  .badge-blue { background: var(--accent-light); color: #0C447C; }
+  .badge-amber { background: var(--warn-light); color: #633806; }
+  .card-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .card-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.5rem; }
+  .pill { font-size: 12px; padding: 4px 10px; border-radius: 20px; font-weight: 400; }
+  .pill-blue { background: var(--accent-light); color: #0C447C; }
+  .pill-amber { background: var(--warn-light); color: #633806; }
+  .pill-green { background: #EAF3DE; color: #27500A; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+  .flow-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0.5rem 0; }
+  .flow-step { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md,8px); padding: 6px 12px; font-size: 13px; color: var(--color-text-primary); }
+  .flow-arrow { color: var(--color-text-secondary); font-size: 14px; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+  .script-box { background: var(--color-background-secondary); border-radius: var(--border-radius-md,8px); padding: 0.875rem 1rem; margin-top: 0.5rem; font-size: 13px; line-height: 1.65; color: var(--color-text-primary); border-left: 2px solid var(--accent-mid); }
+  .script-label { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .script-goal { font-size: 12px; color: var(--color-text-secondary); margin-top: 6px; }
+  .routine-row { display: flex; gap: 0.75rem; flex-direction: column; }
+  .routine-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md,8px); padding: 0.875rem 1rem; border: 0.5px solid var(--color-border-tertiary); }
+  .routine-tag { font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 6px; }
+  .tag-blue { background: var(--accent-light); color: #0C447C; }
+  .tag-amber { background: var(--warn-light); color: #633806; }
+  .tag-green { background: #EAF3DE; color: #27500A; }
+  .routine-item { font-size: 13px; color: var(--color-text-primary); line-height: 1.6; padding: 2px 0; display: flex; gap: 8px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--color-text-secondary); margin-top: 8px; flex-shrink: 0; }
+  .warn-card { background: var(--danger-light); border: 0.5px solid #F7C1C1; border-radius: var(--border-radius-lg,12px); padding: 1.25rem; margin-bottom: 0.75rem; }
+  .warn-item { font-size: 13px; color: #791F1F; line-height: 1.7; display: flex; gap: 8px; align-items: flex-start; }
+  .warn-dot { width: 5px; height: 5px; border-radius: 50%; background: #A32D2D; margin-top: 8px; flex-shrink: 0; }
+  .closing { background: var(--color-background-secondary); border-radius: var(--border-radius-lg,12px); padding: 1.25rem 1.5rem; border: 0.5px solid var(--color-border-tertiary); margin-top: 1.5rem; }
+  .closing p { font-size: 14px; line-height: 1.7; color: var(--color-text-primary); }
+  .closing strong { font-weight: 500; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tab { font-size: 12px; padding: 5px 12px; border-radius: 20px; border: 0.5px solid var(--color-border-tertiary); background: transparent; cursor: pointer; color: var(--color-text-secondary); transition: all 0.15s; }
+  .tab.active { background: var(--accent-light); color: #0C447C; border-color: var(--accent-mid); }
+  .script-panel { display: none; }
+  .script-panel.active { display: block; }
+</style>
+
+<div class="page">
+
+  <div class="hero">
+    <p>Você quer transformar o Instagram numa máquina de vendas <strong>sem parecer desesperado pedindo atenção</strong>. Isso é possível — mas exige sistema, não improviso.</p>
+  </div>
+
+  <p class="section-title">Visão geral do sistema</p>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="badge badge-blue">D</div>
+        <div>
+          <div class="card-title">Você (David)</div>
+          <div class="card-sub">Autoridade + fechamento</div>
+        </div>
+      </div>
+      <div class="pill-list">
+        <span class="pill pill-blue">Conteúdo estratégico</span>
+        <span class="pill pill-blue">Posicionamento</span>
+        <span class="pill pill-blue">Lives e eventos</span>
+        <span class="pill pill-blue">Calls de fechamento</span>
+        <span class="pill pill-blue">Ajuste de estratégia</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="badge badge-amber">S</div>
+        <div>
+          <div class="card-title">SDR</div>
+          <div class="card-sub">Braço operacional</div>
+        </div>
+      </div>
+      <div class="pill-list">
+        <span class="pill pill-amber">Prospecção ativa</span>
+        <span class="pill pill-amber">Contato com leads</span>
+        <span class="pill pill-amber">Qualificação</span>
+        <span class="pill pill-amber">Agendamento</span>
+        <span class="pill pill-amber">Follow-up</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <p class="section-title">Fluxo de aquisição</p>
+  <div class="card">
+    <div class="flow-row">
+      <span class="flow-step">Conteúdo atrai</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">CTA leva ao formulário ou evento</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">SDR entra em contato</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Qualifica</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Agenda call</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Você fecha</span>
+    </div>
+    <p style="font-size: 12px; color: var(--color-text-secondary); margin-top: 0.75rem;">Pular qualquer etapa quebra o sistema. Cada passo depende do anterior.</p>
+  </div>
+
+  <hr class="divider">
+
+  <p class="section-title">Rotina semanal</p>
+  <div class="routine-row">
+    <div class="routine-card">
+      <span class="routine-tag tag-amber">Todo dia — SDR</span>
+      <div class="routine-item"><div class="dot"></div><span>20 a 40 novas abordagens no Instagram</span></div>
+      <div class="routine-item"><div class="dot"></div><span>10 a 20 follow-ups ativos</span></div>
+      <div class="routine-item"><div class="dot"></div><span>Responder leads do formulário em até 5 minutos</span></div>
+    </div>
+    <div class="routine-card">
+      <span class="routine-tag tag-blue">3x por semana — Você</span>
+      <div class="routine-item"><div class="dot"></div><span>Conteúdo com CTA direto</span></div>
+      <div class="routine-item"><div class="dot"></div><span>Story com prova social, bastidor e convite</span></div>
+    </div>
+    <div class="routine-card">
+      <span class="routine-tag tag-green">1x por semana (ou quinzenal) — Evento ao vivo</span>
+      <div class="routine-item"><div class="dot"></div><span>O coração do sistema — não pule isso</span></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <p class="section-title">Iscas de captação</p>
+  <div class="card" style="margin-bottom: 0.75rem;">
+    <div class="card-header">
+      <div class="badge badge-blue" style="font-size:16px;">1</div>
+      <div>
+        <div class="card-title">Diagnóstico de Posicionamento e Vendas</div>
+        <div class="card-sub">Saída: formulário (Typeform ou Google Forms)</div>
+      </div>
+    </div>
+    <div class="pill-list">
+      <span class="pill pill-blue">Por que a pessoa não vende</span>
+      <span class="pill pill-blue">Onde ela está travada</span>
+      <span class="pill pill-blue">O que precisa ajustar</span>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom: 0.75rem;">
+    <div class="card-header">
+      <div class="badge badge-blue" style="font-size:16px;">2</div>
+      <div>
+        <div class="card-title">Masterclass: Como sair do invisível e transformar o Instagram em máquina de vendas</div>
+        <div class="card-sub">Frequência: semanal (ideal) ou quinzenal</div>
+      </div>
+    </div>
+    <div class="pill-list">
+      <span class="pill pill-green">Aquece o lead</span>
+      <span class="pill pill-green">Gera autoridade</span>
+      <span class="pill pill-green">Direciona para formulário ou call</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="badge badge-blue" style="font-size:16px;">3</div>
+      <div>
+        <div class="card-title">Conteúdo de conversão via stories</div>
+        <div class="card-sub">Consistência diária</div>
+      </div>
+    </div>
+    <div class="pill-list">
+      <span class="pill pill-amber">Bastidores de clientes</span>
+      <span class="pill pill-amber">Prints de resultado</span>
+      <span class="pill pill-amber">Narrativas fortes</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <p class="section-title">Formulário de qualificação</p>
+  <div class="card">
+    <p style="font-size:13px; color: var(--color-text-secondary); margin-bottom:0.75rem;">Nada de formulário genérico. Cada pergunta filtra quem não tem fit.</p>
+    <div class="routine-item"><div class="dot"></div><span style="font-size:13px;">O que você faz hoje?</span></div>
+    <div class="routine-item"><div class="dot"></div><span style="font-size:13px;">Quanto fatura por mês?</span></div>
+    <div class="routine-item"><div class="dot"></div><span style="font-size:13px;">Qual sua maior dificuldade hoje?</span></div>
+    <div class="routine-item"><div class="dot"></div><span style="font-size:13px;">Já investiu em mentoria antes?</span></div>
+    <div class="routine-item"><div class="dot"></div><span style="font-size:13px;">Está disposto a investir para crescer?</span></div>
+    <p style="font-size:12px; color: var(--color-text-secondary); margin-top:0.75rem;">Se a pessoa trava nessas perguntas… não vai frente no processo.</p>
+  </div>
+
+  <hr class="divider">
+
+  <p class="section-title">Scripts de prospecção (SDR)</p>
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="showScript('s1',this)">Leads do formulário</button>
+      <button class="tab" onclick="showScript('s2',this)">Seguidores engajados</button>
+      <button class="tab" onclick="showScript('s3',this)">Após resposta</button>
+      <button class="tab" onclick="showScript('s4',this)">Convite pra call</button>
+      <button class="tab" onclick="showScript('s5',this)">Follow-up</button>
+    </div>
+    <div id="s1" class="script-panel active">
+      <div class="script-label">Script 1 — Leads do formulário</div>
+      <div class="script-box">Fala, [Nome], tudo bem?<br>Vi que você se inscreveu no diagnóstico da Scale Mentory. Dei uma olhada rápida no que você respondeu e já vi alguns pontos que dá pra ajustar pra destravar seu crescimento.<br><br>Me conta uma coisa: hoje, o que mais está te travando para crescer e vender mais?</div>
+      <div class="script-goal">Objetivo: fazer a pessoa falar e abrir a conversa.</div>
+    </div>
+    <div id="s2" class="script-panel">
+      <div class="script-label">Script 2 — Seguidores engajados</div>
+      <div class="script-box">Fala, [Nome], vi que você acompanha os conteúdos do David.<br><br>Me diz, hoje você já usa o Instagram de forma estratégica pra gerar vendas ou ainda sente que poderia extrair mais disso?</div>
+      <div class="script-goal">Objetivo: diagnóstico, não pitch. Deixa a pessoa falar primeiro.</div>
+    </div>
+    <div id="s3" class="script-panel">
+      <div class="script-label">Script 3 — Após resposta</div>
+      <div class="script-box">Perfeito. Isso é mais comum do que parece.<br>Hoje a maioria das pessoas está postando sem estratégia e por isso não converte.<br><br>Dependendo do seu momento, o David pode te direcionar de forma mais estratégica.<br><br>Faz sentido pra você entender exatamente o que ajustar pra começar a gerar mais resultado?</div>
+      <div class="script-goal">Objetivo: validar o problema e abrir caminho para a call.</div>
+    </div>
+    <div id="s4" class="script-panel">
+      <div class="script-label">Script 4 — Convite pra call</div>
+      <div class="script-box">Top.<br>Vou te chamar pra uma conversa rápida com o David, onde ele vai te mostrar exatamente onde você está errando e o que fazer pra corrigir.<br><br>Qual melhor dia pra você essa semana?</div>
+      <div class="script-goal">Objetivo: confirmar disponibilidade e fechar o agendamento.</div>
+    </div>
+    <div id="s5" class="script-panel">
+      <div class="script-label">Script 5 — Follow-up</div>
+      <div class="script-box">Fala, [Nome], passando aqui porque vi que você demonstrou interesse, mas acabamos não avançando.<br><br>Ainda faz sentido pra você destravar seus resultados ou ficou pra depois?</div>
+      <div class="script-goal">Objetivo: reabrir conversa. O dinheiro mora no follow-up.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <p class="section-title">Erros que vão custar caro</p>
+  <div class="warn-card">
+    <div class="warn-item"><div class="warn-dot"></div><span>SDR que só responde e não puxa a conversa ativamente</span></div>
+    <div class="warn-item"><div class="warn-dot"></div><span>Demorar para responder lead — cada minuto conta</span></div>
+    <div class="warn-item"><div class="warn-dot"></div><span>Conteúdo sem CTA claro no final</span></div>
+    <div class="warn-item"><div class="warn-dot"></div><span>Evento ao vivo sem oferta no final</span></div>
+    <div class="warn-item"><div class="warn-dot"></div><span>Tentar ser amigo do lead em vez de guiá-lo para a decisão</span></div>
+  </div>
+
+  <div class="closing">
+    <p>Você não precisa de mais seguidores. Você precisa de <strong>processo e consistência</strong>.<br><br>Empresa que vende todo dia não depende de motivação — depende de sistema.<br><br>Faça isso direito e você sai de "posto conteúdo" para <strong>máquina de aquisição previsível</strong>.</p>
+  </div>
+
+</div>
+
+<script>
+function showScript(id, btn) {
+  document.querySelectorAll('.script-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
